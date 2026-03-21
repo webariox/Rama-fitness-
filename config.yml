@@ -1,0 +1,66 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "settings"
+    label: "Website Settings"
+    files:
+
+      - name: "general"
+        label: "🏠 General Info"
+        file: "_data/general.json"
+        fields:
+          - { label: "Gym Name", name: "gym_name", widget: "string", default: "Rama Fitness" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "Let's Make Healthy Happen" }
+          - { label: "Hero Headline Line 1", name: "hero_line1", widget: "string", default: "PUSH YOUR" }
+          - { label: "Hero Headline Line 2 (Red)", name: "hero_line2", widget: "string", default: "LIMITS." }
+          - { label: "Hero Description", name: "hero_desc", widget: "text", default: "Indore's most-loved gym. Premium Jerai & Bullrock equipment, certified trainers, full AC environment — everything you need to transform your body." }
+
+      - name: "contact"
+        label: "📞 Contact Details"
+        file: "_data/contact.json"
+        fields:
+          - { label: "WhatsApp / Phone 1", name: "phone1", widget: "string", default: "+91 98933 30790" }
+          - { label: "Phone 2", name: "phone2", widget: "string", default: "+91 74007 10720" }
+          - { label: "Address", name: "address", widget: "text", default: "35-DR, Near Police Choki, Manish Market, Scheme No 51, Indore MP 452006" }
+          - { label: "Mon–Sat Hours", name: "hours_weekday", widget: "string", default: "6:00 AM – 10:00 PM" }
+          - { label: "Sunday Hours", name: "hours_sunday", widget: "string", default: "8:00 AM – 12:00 PM" }
+          - { label: "Instagram Handle", name: "instagram", widget: "string", default: "ramafitness_indore" }
+
+      - name: "pricing"
+        label: "💰 Pricing"
+        file: "_data/pricing.json"
+        fields:
+          - { label: "1 Month Price (₹)", name: "price_1m", widget: "string", default: "2,500" }
+          - { label: "3 Months Price (₹)", name: "price_3m", widget: "string", default: "5,000" }
+          - { label: "6 Months Price (₹)", name: "price_6m", widget: "string", default: "8,000" }
+          - { label: "12 Months Price (₹)", name: "price_12m", widget: "string", default: "13,000" }
+          - { label: "Personal Training 12 Sessions (₹)", name: "price_pt", widget: "string", default: "5,000" }
+          - { label: "99-Day Transformation (₹)", name: "price_99", widget: "string", default: "30,000" }
+          - { label: "Enrollment Fee Note", name: "enroll_note", widget: "text", default: "Enrollment fee applicable. Includes full AC gym, all group classes, Jerai & Bullrock equipment, certified trainers." }
+
+  - name: "gallery"
+    label: "🖼️ Gallery Photos"
+    folder: "_data/gallery"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Photo", name: "image", widget: "image" }
+      - { label: "Caption / Label", name: "label", widget: "string" }
+      - { label: "Sort Order (1 = first)", name: "order", widget: "number", default: 99 }
+
+  - name: "reviews"
+    label: "⭐ Member Reviews"
+    folder: "_data/reviews"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Member Name", name: "name", widget: "string" }
+      - { label: "Review Text", name: "text", widget: "text" }
+      - { label: "Stars (1-5)", name: "stars", widget: "number", default: 5, min: 1, max: 5 }
+      - { label: "Source (e.g. Google Review)", name: "source", widget: "string", default: "Google Review" }
+      - { label: "Active (show on site)", name: "active", widget: "boolean", default: true }
